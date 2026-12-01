@@ -32,10 +32,11 @@
         "Hammer"    : "images/kirby_hammer.png",
         "Beam"      : "images/kirby_beam.png"
     };
-
+    
     let text = document.getElementById("text");
     let kirbyImage = document.getElementById("kirby-image");
-
+    let button = document.querySelector("button");
+    
     function displayQuote() {
         let abilityKeys = Object.keys(abilities);
         let randomIndex = Math.floor(Math.random() * abilityKeys.length);
@@ -47,8 +48,6 @@
     }
     
     window.onload = displayQuote;
-
-    let button = document.querySelector("button");
     button.addEventListener("click", displayQuote);
 </script>
 </html>
