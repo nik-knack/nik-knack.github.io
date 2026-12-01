@@ -9,6 +9,18 @@
     <script src="https://kit.fontawesome.com/4b62ac5249.js" crossorigin="anonymous"></script>
 </head>
 <body>
+    <!-- Place images here -->
+    <div style="display:none;">
+        <img id="cutterKirby"   src="https://placecats.com/300/200">
+        <img id="swordKirby"    src="https://placecats.com/300/200">
+        <img id="fighterKirby"  src="https://placecats.com/300/200">
+        <img id="iceKirby"      src="https://placecats.com/300/200">
+        <img id="stoneKirby"    src="https://placecats.com/300/200">
+        <img id="parasolKirby"  src="https://placecats.com/300/200">
+        <img id="hammerKirby"   src="https://placecats.com/300/200">
+        <img id="beamKirby"     src="https://placecats.com/300/200">
+    </div>
+
   <!-- Previous Button -->
   <button id="prev-btn">
     <i class="fas fa-arrow-circle-left fa-2xl"></i>
@@ -20,13 +32,14 @@
     <div id="p1" class="paper">
       <div class="front">
         <div id="f1" class="front-content">
-          <h1>Front 1</h1>
+          <!-- <h1>Front 1</h1> -->
+          <canvas id="canvas" width="347" height="500" style="background-color: lightpink;"></canvas>
         </div>
       </div>
 
       <div class="back">
         <div id="b1" class="back-content">
-          <h1>Back 1</h1>
+          <canvas id="canvas" width="350" height="500" style="background-color: lightcoral;"></canvas>
         </div>
       </div>
     </div>
@@ -35,13 +48,14 @@
     <div id="p2" class="paper">
       <div class="front">
         <div id="f2" class="front-content">
-          <h1>Front 2</h1>
+          <canvas id="canvas" width="347" height="500" style="background-color: lightblue;"></canvas>
+            
         </div>
       </div>
 
       <div class="back">
         <div id="b2" class="back-content">
-          <h1>Back 2</h1>
+          <canvas id="canvas" width="350" height="500" style="background-color: lightseagreen;"></canvas>
         </div>
       </div>
     </div>
@@ -50,13 +64,13 @@
     <div id="p3" class="paper">
       <div class="front">
         <div id="f3" class="front-content">
-          <h1>Front 3</h1>
+          <canvas id="canvas" width="347" height="500" style="background-color: lightgoldenrodyellow;"></canvas>
         </div>
       </div>
 
       <div class="back">
         <div id="b3" class="back-content">
-          <h1>Back 3</h1>
+          <canvas id="canvas" width="350" height="500" style="background-color: lightsalmon;"></canvas>
         </div>
       </div>
     </div>
@@ -67,5 +81,53 @@
     <i class="fas fa-arrow-circle-right fa-2xl"></i>
   </button>
   <script src="./js/flipbook.js"></script>
+  <script type="text/javascript">
+        function getRandom(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        
+        let xMin = canvas.offsetTop;
+        let xMax = xMin + canvas.offsetHeight;
+
+        let yMin = canvas.offsetLeft;
+        let yMax = yMin + canvas.offsetWidth;
+
+        const cutterKirby = document.getElementById("cutterKirby");
+        const swordKirby = document.getElementById("swordKirby");
+        const fighterKirby = document.getElementById("fighterKirby");        
+        const iceKirby = document.getElementById("iceKirby");        
+        const stoneKirby = document.getElementById("stoneKirby");
+        const parasolKirby = document.getElementById("parasolKirby");        
+        const hammerKirby = document.getElementById("hammerKirby");        
+        const beamKirby = document.getElementById("beamKirby");
+        
+        cutterKirby.addEventListener("load", (e) => {
+            ctx.drawImage(cutterKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        swordKirby.addEventListener("load", (e) => {
+            ctx.drawImage(swordKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        fighterKirby.addEventListener("load", (e) => {
+            ctx.drawImage(fighterKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        iceKirby.addEventListener("load", (e) => {
+            ctx.drawImage(iceKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        stoneKirby.addEventListener("load", (e) => {
+            ctx.drawImage(stoneKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        parasolKirby.addEventListener("load", (e) => {
+            ctx.drawImage(parasolKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        hammerKirby.addEventListener("load", (e) => {
+            ctx.drawImage(hammerKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        beamKirby.addEventListener("load", (e) => {
+            ctx.drawImage(beamKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+    </script>
 </body>
 </html>
