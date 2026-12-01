@@ -11,18 +11,64 @@
 </head>
 <body>
     <div style="display:none;">
-        <img id="kirby" src="images/kirby_beam.png">
+        <img id="cutterKirby" src="images/kirby_cutter.png">
+        <img id="swordKirby" src="images/kirby_sword.png">
+        <img id="fighterKirby" src="images/kirby_fighter.png">
+        <img id="iceKirby" src="images/kirby_ice.png">
+        <img id="stoneKirby" src="images/kirby_stone.png">
+        <img id="parasolKirby" src="images/kirby_parasol.png">
+        <img id="hammerKirby" src="images/kirby_hammer.png">
+        <img id="beamKirby" src="images/kirby_beam.png">
     </div>
 
     <canvas id="canvas" width="1280" height="720"></canvas>
     <script type="text/javascript">
+        function getRandom(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
         const canvas = document.getElementById("canvas");
         const ctx = canvas.getContext("2d");
-        const image = document.getElementById("kirby");
         
-        image.addEventListener("load", (e) => {
-            ctx.drawImage(image, 10, 10);
+        let xMin = canvas.offsetTop;
+        let xMax = xMin + canvas.offsetHeight;
+
+        let yMin = canvas.offsetLeft;
+        let yMax = yMin + canvas.offsetWidth;
+
+        const cutterKirby = document.getElementById("cutterKirby");
+        const swordKirby = document.getElementById("swordKirby");
+        const fighterKirby = document.getElementById("fighterKirby");        
+        const iceKirby = document.getElementById("iceKirby");        
+        const stoneKirby = document.getElementById("stoneKirby");
+        const parasolKirby = document.getElementById("parasolKirby");        
+        const hammerKirby = document.getElementById("hammerKirby");        
+        const beamKirby = document.getElementById("beamKirby");
+        
+        cutterKirby.addEventListener("load", (e) => {
+            ctx.drawImage(cutterKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
         });
-    </script>
+        swordKirby.addEventListener("load", (e) => {
+            ctx.drawImage(swordKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        fighterKirby.addEventListener("load", (e) => {
+            ctx.drawImage(fighterKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        iceKirby.addEventListener("load", (e) => {
+            ctx.drawImage(iceKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        stoneKirby.addEventListener("load", (e) => {
+            ctx.drawImage(stoneKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        parasolKirby.addEventListener("load", (e) => {
+            ctx.drawImage(parasolKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        hammerKirby.addEventListener("load", (e) => {
+            ctx.drawImage(hammerKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        beamKirby.addEventListener("load", (e) => {
+            ctx.drawImage(beamKirby, getRandom(xMin, xMax), getRandom(yMin, yMax));
+        });
+        </script>
 </body>
 </html>
