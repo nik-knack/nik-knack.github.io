@@ -6,26 +6,32 @@
     <title>API Calls</title>
 </head>
 <body>
+    <h1 id="titleElement"></h1>
     <img id="imageElement" src="" alt="Default">
+    <a id="linkElement" href="" target="_blank">Learn more about the image here</a>
     
 </body>
 <script text="text/javascript">
-    const URL = 'https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isOnView=true&isPublicDomain=true';
-    
+    let randNum = getRandom(345);
+    let randData, randID;
+    const URL = `https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isOnView=true&isPublicDomain=true&offset=${randNum}`;
+        
+    const titleElement = document.getElementById('titleElement');
     const imageElement = document.getElementById('imageElement');
-
+    const linkElement = document.getElementById('linkElement');
+    
     fetch(URL)
-        .then (response=> {
-            if (!response) {
-                throw new Error('No response');
-            }
-            return response.json();
-        })
-        .then (data=>{
-            let randNum = getRandom(data.objectIDs.length);
-            let randID = data.objectIDs[randNum];
-
-            let URL2 = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${randID}`;
+    .then (response=> {
+        if (!response) {
+            throw new Error('No response');
+        }
+        return response.json();
+    })
+    .then (data=>{
+        randData = getRandom(data.objectIDs.length);
+        randID = data.objectIDs[randData];
+        console.log(`Offset: ${randNum}, Data: ${randData}, ID: ${randID}`);
+        let URL2 = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${randID}`;
             
             fetch (URL2) 
                 .then (response => {
@@ -35,7 +41,12 @@
                     return response.json();
                 })
                 .then (data => {
+                    if (data.primaryImageSmall == null) {
+                        console.log('No image available');
+                    }
+                    titleElement.innerText = data.title;
                     imageElement.src = data.primaryImageSmall;
+                    linkElement.href = data.objectURL;
                 })
                 .catch(error => {
                     console.error('Error:', error);
