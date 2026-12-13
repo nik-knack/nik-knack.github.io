@@ -6,6 +6,49 @@
     <title>API Calls</title>
 </head>
 <body>
+    <img id="imageElement" src="" alt="Default">
     
 </body>
+<script text="text/javascript">
+    const URL = 'https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isOnView=true&isPublicDomain=true';
+    
+    const imageElement = document.getElementById('imageElement');
+
+    fetch(URL)
+        .then (response=> {
+            if (!response) {
+                throw new Error('No response');
+            }
+            return response.json();
+        })
+        .then (data=>{
+            let randNum = getRandom(data.objectIDs.length);
+            let randID = data.objectIDs[randNum];
+
+            let URL2 = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${randID}`;
+            
+            fetch (URL2) 
+                .then (response => {
+                    if (!response) {
+                        throw new Error('No response');
+                    }
+                    return response.json();
+                })
+                .then (data => {
+                    imageElement.src = data.primaryImageSmall;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                }) 
+
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+
+    function getRandom(max) {
+        return Math.floor(Math.random() * max);
+    }
+
+</script>
 </html>
