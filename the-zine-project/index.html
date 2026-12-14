@@ -8,8 +8,18 @@
     <script type="module" text="text/javascript" src="js/main.js"></script>
 </head>
 <body>
-    <header>The Zine Project</header>
-    <p></p>
+    <header>
+      <h1>The Zine Project</h1>
+      <p>
+        This project takes inspiration from <a href="https://nickm.com/" target="_blank">Nick Montford</a>'s recreation of the 
+        <a href="https://nickm.com/memslam/after_strachey/love_letters.html" target="blank">Love Letter Machine</a>.
+        This webpage utilizes <a href="https://metmuseum.github.io/" target="_blank">The Met's Open Source API</a> 
+        to randomly generate a collage using an artwork part of the public domain with fractals to create varying shapes.
+        The name of the artwork is displayed on the header of each generated piece.
+        Click on the generated images to get more information about the artwork.
+      </p>
+    </header>
+    
     <svg width="0" height="0" style="position: absolute">
         <defs id="shapes"></defs>
         <g id="clips"></g>
@@ -20,10 +30,8 @@
     <template id="artworkTemplate">
         <div class="randomArtwork">
             <h1 class="titleElement"></h1>
-            <img class="imageElement" src="" alt="Default">
-            <a class="linkElement" href="" target="_blank">Learn about artwork here!</a>
+            <a class="linkElement" href="" target="_blank"><img class="imageElement" src="" alt="Default"></a>
         </div>
     </template>
-    <footer>@2026 nik-knack</footer>
 </body>
 </html>
