@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Calls</title>
+    <style>
+        #gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .randomArtwork {
+            display:flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #000;
+        }
+
+        .titleElement {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .imageElement {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+        }
+
+        .linkElement {
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <main id="gallery"></main>
+
+    <template id="artworkTemplate">
+        <div class="randomArtwork">
+            <h1 class="titleElement"></h1>
+            <img class="imageElement" src="" alt="Default">
+            <a class="linkElement" href="" target="_blank">Learn about artwork here!</a>
+        </div>
+    </template>
+    
+</body>
+<script text="text/javascript" src="js/main.js"></script>
+</html>

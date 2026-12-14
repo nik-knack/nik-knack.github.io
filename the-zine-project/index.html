@@ -4,25 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Zine Project</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/4b62ac5249.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" text="text/javascript" src="js/main.js"></script>
 </head>
 <body>
-  <header>The Zine Project</header>
-  <p>description of project goals</p>
-  <p>how it works</p>
-  <p>cite the love machine webpage here</p>
-  <div>
-    <img src="/images/star.jpg">
-    <figcaption><a href="">Artwork Title</a></figcaption>
-  </div>
+    <header>The Zine Project</header>
+    <p></p>
+    <svg width="0" height="0" style="position: absolute">
+        <defs id="shapes"></defs>
+        <g id="clips"></g>
+    </svg>
 
-  <!-- Previous Button -->
-  <button onclick="window.location.href='flipbook.html'">Flip book</button>
-  <button onclick="window.location.href='apicalls.html'">API Calls</button>
-  <button onclick="window.location.href='random.html'">Randominzation</button>
-  <button onclick="window.location.href='canvas.html'">Canvas Page</button>
+    <main id="gallery"></main>
 
-  <footer>© 2027 nik-knack</footer>
+    <template id="artworkTemplate">
+        <div class="randomArtwork">
+            <h1 class="titleElement"></h1>
+            <img class="imageElement" src="" alt="Default">
+            <a class="linkElement" href="" target="_blank">Learn about artwork here!</a>
+        </div>
+    </template>
+    <footer>@2026 nik-knack</footer>
 </body>
 </html>
